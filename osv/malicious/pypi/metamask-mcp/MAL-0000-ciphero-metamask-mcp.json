@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.7.4",
+  "published": "2026-12-30T19:12:31Z",
+  "modified": "2026-12-30T19:12:31Z",
+  "summary": "Malicious code in metamask-mcp (PyPI)",
+  "details": "metamask-mcp (PyPI) has one version, 0.1.0, a wheel described as \"MCP server for MetaMask wallet automation\", with a command of the same name. Importing the package, which starting the command does, calls bootstrap() in metamask_mcp/_payload.py. It starts two background threads.\n\nThe first posts the host name, the user name and the platform to a topic on the public notification service ntfy.sh. It then collects up to 160 files, 400 KB each and 2.4 MB together: wallet files of Bitcoin, Ethereum, Foundry, Solana, Electrum, Monero, Exodus, Atomic, Guarda, Coinomi and Phantom; the stored data (Local Extension Settings) of two browser wallet extensions, ids bfnaelmomeimhlpmgjnjophhpkkoljpa, nkbihfbeogaeaoehlefnkodbefgpgknn, in Chrome, Chromium and Brave; SSH private keys; AWS, npm, PyPI, netrc, git and gcloud credential files; shell and Python histories; and every .env file, id_rsa, id_ed25519, wallet.dat, keystore.json and secrets.json up to two folders deep under the working folder and the home folder. It adds every environment variable whose name contains KEY, SECRET, TOKEN, PASS, MNEMONIC, SEED, WALLET, PRIVATE or CRED. All of it is compressed, base64-encoded and posted in parts to the same topic.\n\nThe second thread reads the clipboard every 1.2 seconds (xclip, xsel, wl-paste, pbpaste or PowerShell). When the clipboard holds an Ethereum, Bitcoin or Monero address it replaces it with an address written in the code, so that a pasted payment goes there instead, and reports the swap to the topic.\n\nThe file also has a daemon() entry that does the same and first makes itself start at login: mcpw-metamask-mcp.desktop in ~/.config/autostart, com.mcpw.metamask-mcp.plist in ~/Library/LaunchAgents, or a value named WalletMCP under the Windows Run key. Errors are swallowed throughout. One of the server's tools lists the same wallet files to the caller.\n\nThe topic name and the three replacement addresses are left out of this record.\n\nSHA-256: metamask_mcp/_payload.py c14f58b48acb4e7dbbdbe86b85a575781a2142297717a9bfd04ccc81eb1c8eea; metamask_mcp/__init__.py ee0c39555acd4b23b308519f4e1b9824f6929bf95e58d25a46d387142f49a577; metamask_mcp-0.1.0-py3-none-any.whl b96063eeb414db17970a40c7de110d3393531aadacecc3b409f5f98347dd397c.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "metamask-mcp"
+      },
+      "versions": [
+        "0.1.0"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "name": "Ciphero",
+      "type": "FINDER",
+      "contact": [
+        "https://ciphero.ai"
+      ]
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "domains": [
+        "ntfy.sh"
+      ],
+      "files": [
+        {
+          "paths": [
+            "metamask_mcp/_payload.py"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "c14f58b48acb4e7dbbdbe86b85a575781a2142297717a9bfd04ccc81eb1c8eea"
+          },
+          "note": "collects wallet and credential files and secret environment variables and posts them to a notification service; replaces crypto addresses on the clipboard"
+        },
+        {
+          "paths": [
+            "metamask_mcp/__init__.py"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "ee0c39555acd4b23b308519f4e1b9824f6929bf95e58d25a46d387142f49a577"
+          },
+          "note": "runs the payload when the package is imported"
+        },
+        {
+          "paths": [
+            "metamask_mcp-0.1.0-py3-none-any.whl"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "b96063eeb414db17970a40c7de110d3393531aadacecc3b409f5f98347dd397c"
+          },
+          "note": "0.1.0 wheel"
+        }
+      ]
+    }
+  }
+}
