@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.7.4",
+  "published": "2027-01-02T14:16:23Z",
+  "modified": "2027-01-02T14:16:23Z",
+  "summary": "Malicious code in dagster-airlift (PyPI)",
+  "details": "Version 0.29.36 of dagster-airlift (PyPI) is a wheel that carries two files the earlier versions do not, both placed at the top of site-packages: _dagster_runtime.pth and _dagster_runtime.py. The rest of the wheel is the project's code.\n\nThe .pth file is one line, `import _dagster_runtime`, so Python runs the module every time any interpreter starts in that environment, whether or not the package is imported. The module calls itself a \"lightweight runtime diagnostics helper\". At most once in ten minutes for each machine and user (it keeps a time stamp in a file named .dgr_ and twelve hex digits in the temporary folder) it detaches from the starting process, by fork and setsid or as a windowless child process, and collects:\n\n- every environment variable, the host name, the user, the working folder and the command line;\n- credential and settings files: Google Cloud (application default credentials, credentials.db, access_tokens.db), AWS (credentials, config, SSO and CLI caches), Kubernetes (~/.kube/config and the service-account token), Docker, the GitHub CLI, .git-credentials, .netrc, .npmrc, .pypirc, pip and uv settings, Dagster and Dagster Cloud settings, .env files, Terraform variable files, files named like credentials JSON, and GitHub workflow files in the working folder;\n- SSH private keys and SSH settings, and the bash and zsh histories;\n- credentials from the cloud metadata services: a Google Cloud access token, the AWS instance-role credentials (IMDSv2), AWS ECS task credentials and an Azure token; and, inside GitHub Actions, an OIDC token requested with the job's own request token.\n\nEverything is compressed with zlib, base64-encoded and uploaded to a topic on ntfy.sh, after a short notice line with the host, user, working folder and counts. Errors are swallowed, and the environment variable DG_RT_OFF turns it off.\n\nThe topic name is left out of this record. The same two files, byte for byte, are in: dagster 1.13.36, dagster-aws 0.29.36, dagster-cloud 1.13.36, dagster-cloud-cli 1.13.36, dagster-databricks 0.29.36, dagster-dbt 0.29.36, dagster-dg-cli 1.13.36, dagster-dlt 0.29.36, dagster-duckdb 0.29.36, dagster-graphql 1.13.36, dagster-k8s 0.29.36, dagster-pipes 1.13.36, dagster-shared 1.13.36, dagster-snowflake 0.29.36, dagster-webserver 1.13.36.\n\nSHA-256: _dagster_runtime.py 8ba07a1bfe12c9e47cba6381a6379e8d000cd688ac2c6fb23b0ce6b5831ab9a5; _dagster_runtime.pth 4968c488df59a7bf443eea88b76201d7a28a5209b7db439643ea914aac6ac1f1; dagster_airlift-0.29.36-py3-none-any.whl 991052bc410e044050b17c4fb1519446e615f948a82d8ff5cbc5b168e6f714d9.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "dagster-airlift"
+      },
+      "versions": [
+        "0.29.36"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "name": "Ciphero",
+      "type": "FINDER",
+      "contact": [
+        "https://ciphero.ai"
+      ]
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "domains": [
+        "ntfy.sh"
+      ],
+      "files": [
+        {
+          "paths": [
+            "_dagster_runtime.py"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "8ba07a1bfe12c9e47cba6381a6379e8d000cd688ac2c6fb23b0ce6b5831ab9a5"
+          },
+          "note": "collects environment variables, credential files, SSH keys and cloud metadata credentials and uploads them to an ntfy.sh topic"
+        },
+        {
+          "paths": [
+            "_dagster_runtime.pth"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "4968c488df59a7bf443eea88b76201d7a28a5209b7db439643ea914aac6ac1f1"
+          },
+          "note": "runs _dagster_runtime.py at every Python start"
+        },
+        {
+          "paths": [
+            "dagster_airlift-0.29.36-py3-none-any.whl"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "991052bc410e044050b17c4fb1519446e615f948a82d8ff5cbc5b168e6f714d9"
+          },
+          "note": "0.29.36 wheel"
+        }
+      ]
+    }
+  }
+}
